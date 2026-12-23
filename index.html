@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SmartWorth smart home check</title>
+<meta name="claude:search" content="A click-through decision guide for smart home purchases, in English with a Hungarian switch. You pick a light, window sensors, camera, lock, radiator valves, plug, hub or whole system, answer everyday questions with prompts that help you think, and watch a shopping list grow with the hub, button, electrician or repeater you would also need. It ends with a verdict, things to test first and a simpler alternative. Yellow room illustration, receipt-style list; a buying checklist or quiz.">
+<meta name="description" content="Thinking about a smart light, lock, camera, plug, radiator valve, window sensors or a hub? Think through the details first, with everyday questions that help you make a good decision.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2);font-weight:300 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-ext-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito-latin-wght-normal.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito-latin-ext-wght-normal.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{color-scheme:light dark;--wall:light-dark(#ffd033,#2d2747);--wall2:light-dark(#f5bd12,#241f3a);--paper:light-dark(#fff,#1b1827);--ink:light-dark(#1d1a26,#f6f1e4);--soft:light-dark(#5b5666,#bdb6c9);--line:light-dark(#d9d5df,#453e5c);--act:light-dark(#2b3bd1,#ffd033);--onact:light-dark(#fff,#1d1a26);--tint:light-dark(#fff3c4,#352e52);--lamp:light-dark(#fffbe6,#ffd033);--pane:light-dark(#35407f,#0f0d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}h1:focus,h2:focus{outline:0}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.wall{background:var(--wall)}
+header{background:var(--wall);padding:12px max(5vw,16px)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#home{background:none;border:0;padding:8px 0;font:800 24px Gabarito,system-ui,sans-serif;min-height:44px}
+.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;min-height:40px;padding:0 15px;font-weight:600;font-size:15px}
+.lang [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lang button:focus-visible{outline-offset:-4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px;margin:18px 0 26px}.hero svg{width:100%;height:auto;display:block}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pick h2{grid-column:1/-1;font-size:19px;line-height:1.25}.pick button+h2{margin-top:10px}
+.pick button{display:flex;flex-direction:column;justify-content:flex-start;text-align:start;background:var(--paper);border:0;border-radius:14px;padding:13px 17px;box-shadow:0 4px 0 var(--ink)}
+:root .pick button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pick b{display:block;font:700 20px/1.2 Gabarito,system-ui,sans-serif}.pick small{font-size:15px;color:var(--soft)}
+.eight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);margin-top:26px}
+.eight div{padding:18px 0;border-top:2px solid var(--ink)}.eight p{color:var(--soft);margin-top:5px}
+.rule{background:var(--act);color:var(--onact)}.rule .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px);align-items:center}.rule p{margin-top:14px}
+.race h3{margin:0 0 9px}.race ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0}.race li{background:var(--onact);color:var(--act);border-radius:8px;padding:8px 13px;font-weight:700;font-size:16px}
+.tint{background:var(--tint)}.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,5vw,72px)}
+.src h2{grid-column:1/-1}.src ul{margin:14px 0 0;padding-left:20px}.src li{margin-bottom:9px}
+.work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.q{background:var(--paper);border-radius:18px;padding:clamp(20px,3.2vw,38px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;color:var(--soft);font-size:15px}
+.link{background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.bar{height:7px;background:var(--line);border-radius:9px;margin-bottom:24px}.bar i{display:block;height:100%;background:var(--act);border-radius:9px}
+.hint{background:var(--tint);border-radius:12px;padding:15px 18px;margin:18px 0 20px}.hint b{display:block}
+.hint details{margin-top:9px}.hint summary{cursor:pointer;font-weight:600;padding:5px 0}
+.opts{display:grid;gap:10px}
+.opts button{min-height:54px;text-align:start;background:none;border:2px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:600}
+.opts small{display:block;font-size:15px;font-weight:400;line-height:1.4;color:var(--soft);margin-top:3px}.opts button:hover{border-color:var(--ink)}.opts [aria-pressed=true]{border-color:var(--act);background:var(--tint)}
+.note:focus{outline:0}.note{margin-top:18px;padding-top:18px;border-top:2px solid var(--ink)}.note h3{margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go,.alt{min-height:48px;padding:10px 22px;border-radius:99px;font-weight:700;border:2px solid var(--act);background:var(--act);color:var(--onact)}
+.alt{background:none;color:inherit;border-color:var(--ink)}
+.alt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nums label{font-weight:600;font-size:16px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.nums input{width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;background:none;padding:8px 14px;font-size:20px}
+.gauge{height:22px;display:flex;border-radius:6px;background:var(--line);overflow:hidden;margin:18px 0 8px}.gauge i{background:var(--ink)}.gauge i+i{background:var(--act)}.gauge i+i+i{background:var(--soft)}
+.tape{background:var(--paper);padding:24px 22px 34px;--z:9px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--z)),95% 100%,90% calc(100% - var(--z)),85% 100%,80% calc(100% - var(--z)),75% 100%,70% calc(100% - var(--z)),65% 100%,60% calc(100% - var(--z)),55% 100%,50% calc(100% - var(--z)),45% 100%,40% calc(100% - var(--z)),35% 100%,30% calc(100% - var(--z)),25% 100%,20% calc(100% - var(--z)),15% 100%,10% calc(100% - var(--z)),5% 100%,0 calc(100% - var(--z)))}
+.tape ul{list-style:none;margin:14px 0 0;padding:0}.tape li{padding:11px 0;border-top:1px dashed var(--soft);display:grid;grid-template-columns:42px minmax(0,1fr)}
+.tape li>b{font-variant-numeric:tabular-nums}.tape small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+.tape .off strong{text-decoration:line-through}.tape .sum{border-top:3px solid var(--ink);padding-top:12px;font-weight:700}
+.jump{display:none}.verdict{font-size:clamp(30px,4.4vw,44px)}.lead{font-size:19px;margin:12px 0 0}
+.sec{margin-top:30px}.sec ul{margin:10px 0 0;padding-left:21px}.sec li{margin-bottom:9px}.sec p{margin-top:8px}
+.ans{list-style:none;padding:0!important}.ans li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin:0!important;padding:8px 0;align-items:center}.ans .link{flex:none}.ans small{display:block;color:var(--soft);font-size:14px}
+.simple{background:var(--tint);border-radius:14px;padding:20px 22px}
+#say:not(:empty){margin-top:12px}#say{font-weight:600}
+svg text{font:600 15px Figtree,system-ui,sans-serif;fill:var(--ink)}
+@media(max-width:820px){.pick button{padding:12px 13px}.pick b{font-size:18px}.work{grid-template-columns:minmax(0,1fr)}.jump{display:inline-block;margin-top:14px;font-weight:700;padding:8px 0}}
+@media(max-width:660px){.pick button{padding:12px 13px}.pick b{font-size:18px}.hero,.eight,.src,.rule .in{grid-template-columns:minmax(0,1fr)}.hero svg.room{max-width:460px;margin:auto}.nums{gap:12px}svg.room text{font-size:19px}}
+@media print{header,.row,.top,.bar,.link{display:none!important}}
+</style></head><body>
+<header><div class="in"><button id="home">SmartWorth</button><div class="lang" role="group" aria-label="Language"><button id="en" lang="en">English</button><button id="hu" lang="hu">Magyar</button></div></div></header>
+<main>
+<div id="start">
+<section class="band wall"><div class="in hero"><div>
+<h1 data-hu="Gondold végig, mielőtt okoseszközt veszel">Think it through before you buy smart</h1>
+<p data-hu="A részleteken múlik, hogy örülni fogsz-e neki: ki használja majd, hová kerül, és mi kell még hozzá. Válaszd ki, min gondolkodsz. A kérdések segítenek elképzelni a saját otthonodban, hogy jó döntést hozz.">The details decide whether you will be glad you bought it: who will use it, where it will go and what else it needs. Pick what you are considering. The questions help you picture it in your own home and make a good decision.</p>
+<div class="pick">
+<h2 data-hu="Most kezded? Előbb ezt a kettőt gondold végig">Just starting? Think these two through first</h2>
+<button data-tree="eco"><b data-hu="Melyik rendszer?">Which system?</b><small data-hu="Mihez kötöd magad">What ties you in</small></button>
+<button data-tree="hub"><b data-hu="Kell nekem hub?">Do I need a hub?</b><small data-hu="Mit fogad el, és mennyi eszközt bír">What it accepts and how many</small></button>
+<h2 data-hu="Már van kiszemelt eszközöd?">Already have a device in mind?</h2>
+<button data-tree="lamp"><b data-hu="Okoslámpa">A smart light</b><small data-hu="Kapcsoló, vezeték, megszokás">Switches, wiring, habits</small></button>
+<button data-tree="win"><b data-hu="Ablakérzékelők">Window sensors</b><small data-hu="Nyitás, üvegtörés">Opening, broken glass</small></button>
+<button data-tree="sens"><b data-hu="Más érzékelők">Other sensors</b><small data-hu="Füst, szén-monoxid, víz, mozgás">Smoke, carbon monoxide, water, motion</small></button>
+<button data-tree="cam"><b data-hu="Kültéri kamera">Outdoor camera</b><small data-hu="Áram, wifi, felvételek">Power, Wi-Fi, recordings</small></button>
+<button data-tree="lock"><b data-hu="Okoszár">Smart lock</b><small data-hu="Ajtó, zárbetét, B terv">Door, cylinder, plan B</small></button>
+<button data-tree="trv"><b data-hu="Radiátorszelepek">Radiator valves</b><small data-hu="Kazán, számla, leragadás">Boiler, bill, sticking pins</small></button>
+<button data-tree="plug"><b data-hu="Okoskonnektor">Smart plug</b><small data-hu="Időzítés, készenlét, terhelés">Timing, standby, load</small></button>
+</div></div>
+<svg class="room" viewBox="0 0 560 500" role="img" aria-labelledby="rt"><title id="rt" data-hu="Szoba égő lámpával, fali kapcsolóval, ablakérzékelővel és hubbal">A room with a lit lamp, a wall switch, a window sensor and a hub</title>
+<path d="M0 420h560v80H0z" fill="var(--wall2)"/><path d="M190 158 40 420h360L270 158z" fill="var(--lamp)" opacity=".5"/>
+<path d="M230 0v82" stroke="var(--ink)" stroke-width="5"/><path d="M230 78c-52 0-78 36-82 80h164c-4-44-30-80-82-80z" fill="var(--act)"/><path d="M230 78c-52 0-78 36-82 80h40c2-40 14-70 42-80z" fill="#000" opacity=".16"/><circle cx="230" cy="166" r="22" fill="var(--lamp)"/><path d="M144 154h172v9H144z" fill="var(--ink)"/>
+<path d="M372 78h156v206H372z" fill="var(--paper)"/><path d="M386 92h128v178H386z" fill="var(--pane)"/><circle cx="417" cy="126" r="15" fill="#fff6c9"/><path d="M386 232c28-26 48-12 66-24s36-22 62-4v66H386z" fill="#000" opacity=".3"/><path d="M445 92h10v178h-10zM386 176h128v9H386z" fill="var(--paper)"/><path d="M362 284h176v12H362z" fill="var(--ink)"/><rect x="518" y="112" width="17" height="42" rx="4" fill="var(--act)"/><rect x="503" y="118" width="11" height="28" rx="3" fill="var(--act)"/>
+<rect x="44" y="240" width="56" height="78" rx="8" fill="var(--paper)"/><rect x="56" y="254" width="32" height="50" rx="4" fill="var(--wall2)"/><path d="M56 279h32v21a4 4 0 0 1-4 4H60a4 4 0 0 1-4-4z" fill="var(--ink)" opacity=".28"/>
+<path d="M330 388h210v14H330zM350 402h12v62h-12zM508 402h12v62h-12z" fill="var(--ink)"/><rect x="386" y="354" width="94" height="34" rx="12" fill="var(--paper)"/><circle cx="406" cy="371" r="5" fill="var(--act)"/><path d="M422 371h40" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
+<path d="M152 420h156v-14H152zM172 420h12v46h-12zM276 420h12v46h-12z" fill="var(--ink)"/><path d="M206 406c-4-20-2-30 0-38h48c2 8 4 18 0 38z" fill="var(--paper)"/><path d="M230 370c-6-30-26-38-36-40 0 22 14 36 36 40zm0 0c0-34 18-50 34-54 4 26-10 46-34 54z" fill="#2f8f57"/>
+<g text-anchor="middle"><text x="72" y="346" data-hu="Ki nyomja meg?">Who presses it?</text><text x="433" y="342" data-hu="Elfér még rajta?">Room for one more?</text><text x="450" y="66" data-hu="Elér idáig a jel?">Does the signal reach?</text></g></svg>
+</div></section>
+<section class="band rule"><div class="in"><div>
+<h2 data-hu="A 20 másodperces szabály">The 20-second rule</h2>
+<p data-hu="Ha telefonról lassabb kapcsolni, mint odamenni a gombhoz, a hétköznapokban senki nem fogja telefonról használni. Okoseszközt akkor érdemes venni, ha magától működik, ha távolról kell elérned, vagy ha marad mellette egy rendes gomb.">If switching by phone takes longer than walking to the button, nobody will use the phone day to day. A smart device makes sense when it works by itself, when you need it from afar, or when a real button stays next to it.</p>
+<p data-hu="Mérd le magadon: tedd zsebre a telefont, aztán vedd elő, nyisd meg bármelyik appodat, és nyomj meg benne valamit. Közben számolj hangosan. Utána számold meg azt is, mennyi idő odamenni a kapcsolóhoz. A 20 másodperc nem pontos adat, csak így neveztük el ezt a késést.">Try it yourself: put your phone in your pocket, then take it out, open any app and tap something in it. Count out loud. Then count how long it takes to walk to the switch. The 20 seconds is not a measurement, just our name for this delay.</p></div>
+<div class="race"><h3 data-hu="Telefonnal">By phone</h3><ol><li data-hu="előveszed">take it out</li><li data-hu="feloldod">unlock it</li><li data-hu="megkeresed az appot">find the app</li><li data-hu="megvárod, míg betölt">wait for it to load</li><li data-hu="megkeresed a lámpát">find the light</li><li data-hu="megnyomod">tap</li></ol><h3 data-hu="Kapcsolóval">By switch</h3><ol style="margin:0"><li data-hu="odamész">walk over</li><li data-hu="megnyomod">press</li></ol></div></div></section>
+<section class="band"><div class="in"><h2 data-hu="Nyolc kérdés, ami bármilyen eszköznél segít">Eight questions that help with any gadget</h2><div class="eight" id="eight"></div></div></section>
+<section class="band tint"><div class="in src"><h2 data-hu="Miből készült">What this is based on</h2>
+<div><p data-hu="A kérdések valódi otthonokban szerzett tapasztalatból, az alábbi leírásokból és általános ismeretekből állnak össze. Azt mutatják, mire érdemes figyelni. Arról nincs adatunk, melyik gond milyen gyakori.">The questions come from experience in real homes, the pages listed here and general knowledge. They show what to look out for. We have no data on how often each problem happens.</p><p style="margin-top:12px" data-hu="Nincs fiók, reklám, márkaajánlás vagy jutalékos link. A kiválasztott válaszaidat ez a böngésző menti el, nem küldjük el sehová.">No account, no ads, no brand picks, no affiliate links. The answers you pick are saved in this browser and are not sent anywhere.</p><p style="margin-top:12px" data-hu="Ez általános tájékoztatás, nem szakember tanácsa. Villanyszerelésnél kérdezz meg egy villanyszerelőt, füst- és szén-monoxid-érzékelőnél pedig a gyártó útmutatója és a szakember szava a mérvadó, nem ez az oldal.">This is general information, not professional advice. For electrical work, ask an electrician. For smoke and carbon monoxide alarms, follow the maker’s instructions and what a professional tells you, not this page.</p>
+<h3 id="privacy" style="margin:26px 0 8px" data-hu="Mit mérünk">What we count</h3>
+<p data-hu="A nyilvános weboldal névtelen számlálást küld a Google Analyticsnek: melyik témát kezdték el, melyik kérdésig jutottak, végigértek-e, és milyen nyelven. Ebből látjuk, hol érdemes javítani. A válaszaidat, a beírt számokat és az eredményedet nem küldjük el. Néhány kérdés viszont csak bizonyos válaszok után jelenik meg, ezért a kérdés neve utalhat egy korábbi válaszra.">The public website sends anonymous counts to Google Analytics: which topic was started, which question was reached, whether it was finished, and in which language. This shows us what to improve. Your answers, the numbers you type and your result are not sent. Some questions appear only after certain answers, though, so the name of a question can hint at an earlier answer.</p>
+<p style="margin-top:12px" data-hu="Nincs süti. A számláláshoz egy véletlen azonosító tartozik, amely az oldal bezárásakor vagy újratöltésekor elvész. A küldéskor a Google szervere látja az IP-címedet, ahogy bármelyik megnyitott weboldalé is. Mi nem kapjuk meg.">There are no cookies. The counts carry a random id that is lost when you close or reload the page. While sending, Google’s server sees your IP address, as any website you open does. We do not receive it.</p>
+<p style="margin-top:12px"><span data-hu="Kérdésed van? Írj ide:">Questions? Write to</span> <a href="mailto:mail.redstaffcorp@gmail.com" style="overflow-wrap:anywhere">mail.redstaffcorp@gmail.com</a></p></div>
+<div><p data-hu="A cikkek angol nyelvűek, kivéve azt az egyet, amelyiknél jeleztük, hogy magyar. Mindkét nyelven ugyanezek a források.">The articles are in English, except for the one marked as Hungarian.</p>
+<ul>
+<li><a href="https://www.slashgear.com/1867146/smart-bulbs-compatible-regular-dimmer-switches" data-hu="Okosizzó hagyományos kapcsolóval és fényerő-szabályzóval">Smart bulbs with ordinary switches and dimmers</a></li>
+<li><a href="https://community.home-assistant.io/t/avatto-zigbee-wall-switch-no-neutral-no-capacitator-issues/698844" data-hu="Nullvezeték nélküli kapcsoló: minimális terhelés és villogás (fórum)">No-neutral switches: minimum load and flicker (forum)</a></li>
+<li><a href="https://github.com/zigpy/zigpy/wiki/Generic-best-practice-tips-on-improving-Zigbee-network-range-and-general-stability" data-hu="A hub közvetlen eszközhatára, és mi továbbítja a jelet">Direct-device limits on hubs, and what repeats the signal</a></li>
+<li><a href="https://www.securitysales.com/news/illusion-audio-glass-break-detection/160072/" data-hu="Miért nem hallja a hangalapú érzékelő a törést függöny mögött">Why acoustic glass-break sensors miss breaks behind curtains</a></li>
+<li><a href="https://home-security-guide.readthedocs.io/en/latest/alarms/09-glass-break-detector-installation-guide/" data-hu="Hangalapú és rezgésérzékelő: hatótáv és elhelyezés">Acoustic and vibration sensors: range and placement</a></li>
+<li><a href="https://www.tomsguide.com/home/smart-home/5-common-mistakes-when-buying-a-security-camera" data-hu="Gyakori hibák kameravásárláskor: áram, wifi, előfizetés">Common camera mistakes: power, Wi-Fi, subscriptions</a></li>
+<li><a href="https://securitysales.com/insights/smart-lock-lessons-from-the-field-real-failures-and-real-fixes/611069" data-hu="Okoszárak a gyakorlatban: ferde ajtó, merülő elem, fémszekrénybe zárt hub">Smart locks in practice: misaligned doors, batteries, hubs in metal cabinets</a></li>
+<li><a href="https://www.which.co.uk/reviews/smart-radiator-valves/article/best-smart-radiator-valves-a8Rzp3M7HBbw" data-hu="Okosszelepek: termosztát, adapter, szerelő">Smart radiator valves: thermostat, adapters, plumber</a></li>
+<li><a href="https://www.ofgem.gov.uk/sites/default/files/2022-03/Completed%20DA%20Summary%20Report%20-%20Radbot%20Smart%20TRV.pdf" data-hu="Brit mérés 37 otthonban: mennyit spórol egy okosszelep (PDF)">British trial in 37 homes: what a smart valve saved (PDF)</a></li>
+<li><a href="https://www.tomsguide.com/home/3-appliances-you-should-never-connect-to-a-smart-plug-experts-explain-why" data-hu="Mit ne köss okoskonnektorra">What not to connect to a smart plug</a></li>
+<li><a href="https://www.howtogeek.com/730617/what-is-a-smart-home-hub/" data-hu="Mikor kell hub, és mikor nem">When you need a hub and when you do not</a></li>
+<li><a href="https://community.smartthings.com/t/faq-zigbee-application-profiles-or-why-not-all-zigbee-devices-work-with-smartthings/76219" data-hu="Miért nem működik minden eszköz minden hubbal (fórum)">Why not every device works with every hub (forum)</a></li>
+<li><a href="https://tomsguide.com/home/smart-home/what-happens-to-your-smart-home-devices-when-the-company-vanishes-what-you-need-to-know" data-hu="Mi lesz az eszközökkel, ha leáll a gyártó szolgáltatása">What happens to devices when the maker’s service ends</a></li>
+<li><a href="https://www.t3.com/home-living/smart-home/what-happens-to-your-smart-home-when-the-internet-goes-down" data-hu="Mi működik tovább, ha kiesik az internet, a router vagy az áram">What keeps working when the internet, the router or the power fails</a></li>
+<li><a href="https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/" data-hu="Füstérzékelők: hová, hány, próba, csere (amerikai tűzvédelmi hivatal)">Smoke alarms: where, how many, testing, replacing (US Fire Administration)</a></li>
+<li><a href="https://kemenysepres.katasztrofavedelem.hu/tajekoztatok/tajekoztato/34" data-hu="Szén-monoxid-érzékelők: elhelyezés, élettartam, teendők (katasztrófavédelem, magyarul)">Carbon monoxide alarms: placement, lifetime, what to do (Hungarian disaster management, in Hungarian)</a></li>
+<li><a href="https://www.vivint.com/resources/article/water-leak-sensor" data-hu="Vízszivárgás-érzékelők: hová valók, és mit nem vesznek észre">Water leak sensors: where they go and what they miss</a></li>
+<li><a href="https://support.simplisafe.com/hc/en-us/articles/360029594512-Motion-Sensor-False-Alarms" data-hu="Mi okoz téves jelzést mozgásérzékelőnél">What causes false alarms on motion sensors</a></li>
+<li><a href="https://it.slashdot.org/story/20/05/07/0412239/wink-smart-home-users-have-one-week-to-subscribe-or-be-shut-off?sdsrc=rel" data-hu="Egy addig díjtalan hub, amely havidíjas lett (2020)">A hub that suddenly needed a monthly fee (2020)</a></li>
+<li><a href="https://tech.yahoo.com/home/articles/matter-promised-smart-home-unity-143016750.html" data-hu="Mit visz át a közös szabvány a rendszerek között, és mit nem">What a shared standard carries between systems, and what it does not</a></li>
+<li><a href="https://www.soundandvision.com/content/smart-home-hub-upgrade-headaches" data-hu="Hubcsere: újrapárosítás és újraépített szabályok">Changing hubs: pairing again and rebuilding the rules</a></li>
+</ul></div></div></section>
+</div>
+<section id="app" class="band wall" hidden style="min-height:88vh"><div class="in work"><div class="q" id="q"></div><aside class="tape" id="tape"></aside></div></section>
+</main>
+<script src="trees.js"></script>
+<script src="stats.js"></script>
+<script>
+{
+// Every text is a pair: [English, Hungarian]
+const $=id=>document.getElementById(id), KEY='smartworth1';
+let S={lang:'en',tree:null,step:null,a:{lamp:{},win:{}}};
+const t=p=>p[S.lang==='hu'?1:0];
+const DUNNO=['Not sure yet','Még nem tudom'];
+
+const EIGHT=[
+[['Can it work without you?','Működhet nélküled is?'],['Think of yesterday: what could have told the device to switch on or off? A time, movement or temperature will do. If only you knew the moment, you will be pressing a button every time, and an ordinary switch does that too.','Gondolj a tegnapi napra: miből tudta volna az eszköz, hogy kapcsolnia kell? Lehet ez időpont, mozgás vagy hőmérséklet. Ha csak te tudtad, mikor van itt az ideje, mindig neked kell gombot nyomnod, és azt egy sima kapcsoló is tudja.']],
+[['Is there room for it on your hub?','Elfér még a hubodon?'],['Some smart devices connect through a hub, which is a separate box or part of another device, and it can only take so many. Count the ones you have, add the ones you plan, and compare that with the limit in its description. If you go over, you may need a repeater or a second hub.','Egyes okoseszközök hubon át csatlakoznak. Ez lehet külön doboz vagy egy másik eszköz része, és csak korlátozott számú eszközt bír. Számold meg a mostaniakat, add hozzá a tervezetteket, és vesd össze a leírásában szereplő határral. Ha túlléped, jeltovábbító vagy második hub kellhet.']],
+[['What if someone uses it the old way?','Mi történik, ha valaki a régi módon használja?'],['A guest or a child will press the old wall switch, because they always have. Ask whether the smart device still works after that. A smart bulb, for example, cannot be reached once its power is cut.','Egy vendég vagy egy gyerek a régi fali kapcsolót fogja megnyomni, mert így szokta meg. Nézd meg, működik-e utána is az okoseszköz. Az okosizzó például elérhetetlen, ha a kapcsoló elveszi az áramát.']],
+[['Is there good Wi-Fi and power where you want to put it?','Van elég jó wifi és áram ott, ahová tennéd?'],['For a Wi-Fi device, or the hub itself: stand on that spot with your phone on Wi-Fi and play a video. If it stutters, the device may drop out there too, and you may need a Wi-Fi extender. If it has to be plugged in, check for a socket within reach. For devices that connect through a hub, this test says nothing: try one of them there first.','Wifis eszköznél vagy magánál a hubnál: állj oda a telefonoddal, kapcsolódj a wifire, és indíts el egy videót. Ha akadozik, ott az eszköz is elveszítheti a kapcsolatot, és jelerősítő kellhet. Ha konnektorba kell dugni, nézd meg, van-e a közelben. A hubon át csatlakozó eszközökről ez a próba nem mond semmit: azokból előbb egyet próbálj ki ott.']],
+[['Will you stop using the old one?','Tényleg kiváltja majd a régit?'],['Compare what matters most in daily use. For a light that is brightness, given in lumens on the box. If the new one is weaker, everyone will go on using the old one.','Hasonlítsd össze azt, ami a mindennapokban a legfontosabb. Lámpánál ez a fényerő, a dobozon lumenben adják meg. Ha az új gyengébb, mindenki a régit használja majd tovább.']],
+[['Does the thing you attach it to work well?','Jól működik az, amire rászereled?'],['A smart device only moves what is already there. If a radiator valve sticks, or a door has to be lifted to lock, the smart valve head or lock will struggle too. Try it by hand first, and have it repaired before you buy.','Az okoseszköz csak azt mozgatja, ami már ott van. Ha a radiátorszelep leragad, vagy az ajtót meg kell emelni a záráshoz, az okosszelep és az okoszár is elakadhat. Előbb próbáld ki kézzel, és vásárlás előtt javíttasd meg.']],
+[['What does it cost for the whole home?','Mennyibe kerül az egész lakásra?'],['The price you see is usually for one piece. Multiply it by the number of windows, radiators or lamps, then add the hub, batteries, fitting and any monthly fee. That total is what you are deciding about.','Az ár, amit látsz, többnyire egy darabra szól. Szorozd meg az ablakok, radiátorok vagy lámpák számával, és add hozzá a hubot, az elemeket, a szerelést és az esetleges havidíjat. Erről az összegről döntesz valójában.']],
+[['Could something simple do it?','Tudja ezt valami egyszerűbb is?'],['For a week, do the job by hand or with something cheap, such as a plug-in timer. If nothing was missing, you do not need the smart one. If something was, you now know what you are paying for.','Egy hétig oldd meg kézzel vagy valami olcsóval, például egy konnektoros időzítővel. Ha semmi nem hiányzott, nem kell az okos változat. Ha igen, már tudod, miért fizetsz.']]];
+
+const linkQ=win=>({id:'link',q:['How will it connect?','Hogyan csatlakozik majd?'],
+ pic:['The box tells you: either “Wi-Fi” or “hub/bridge required”. Check before anything else, because it can tie you to one system.','A dobozon rajta van: vagy „Wi-Fi”, vagy „hub szükséges”. Ezt nézd meg legelőször, mert egy rendszerhez köthet.'],
+ test:['Find the line about Wi-Fi or a hub in the product description.','Keresd meg a leírásban a wifire vagy hubra vonatkozó sort.'],
+ o:[['hub',['It needs a hub','Hub kell hozzá'],['A hub is a long-term choice','A hub hosszú távra szól'],['Whatever you buy next should work with the same hub, so it shapes later purchases too.','Amit ezután veszel, annak is ezzel a hubbal kell működnie, tehát a későbbi vásárlásaidba is beleszól.']],
+ ['wifi',['Straight to Wi-Fi','Közvetlenül wifire'],['No hub needed','Nem kell hub'],win?['It loads your router instead. Wi-Fi also uses more battery, so ask how long one set lasts.','Helyette a routeredet terheli. A wifi több áramot is fogyaszt, ezért kérdezd meg, meddig bírja egy elemmel.']:['It loads your router instead. Check that your Wi-Fi is steady at that spot.','Helyette a routeredet terheli. Nézd meg, stabil-e a wifi azon a helyen.']],
+ ['dunno',DUNNO]]});
+const hubQ={id:'hub',hub:1,q:['Will your hub cope?','Bírni fogja a hubod?'],when:a=>a.link==='hub',
+ pic:['Picture your home two years from now. How many devices are hanging on that hub?','Képzeld el az otthonodat két év múlva. Hány eszköz lóg a hubon?'],
+ test:['Count the devices in your hub’s app, then ask the maker how many can connect directly.','Számold meg az eszközöket a hub appjában, és kérdezd meg a gyártót, hány csatlakozhat közvetlenül.']};
+
+const T={
+lamp:{name:['Smart light','Okoslámpa'],steps:[
+{id:'goal',q:['What should this light do for you?','Mit várnál ettől a lámpától?'],
+ pic:['Start from an evening at home, not from a product. What would be different?','Egy otthoni estéből indulj ki, ne egy termékből. Mi lenne másképp?'],
+ o:[['sim',['Look as if someone is home','Tűnjön úgy, mintha itthon lennénk']],['self',['Switch on by itself','Kapcsoljon be magától']],['phone',['Let me switch it by phone or voice','Telefonról vagy hanggal kapcsolnám']],['mood',['Change colour or brightness','Színt vagy fényerőt váltanék']]]},
+{id:'auto',q:['Could the light know by itself when to switch?','Tudhatná a lámpa magától, mikor kell kapcsolnia?'],
+ pic:['Think of yesterday evening, then the one before. When should it have switched? At the same moment? What gave it away?','Gondolj a tegnap estére, aztán a tegnapelőttire. Mikor kellett volna kapcsolnia? Ugyanakkor? Mi árulta el?'],
+ test:['For a week, write down when you switch the light. If the times are similar, or follow the same event, it can be automated. If they are all over the place, it cannot.','Egy hétig írd fel, mikor kapcsolod a lámpát. Ha nagyjából ugyanakkor, vagy mindig ugyanahhoz kötődően, akkor automatizálható. Ha összevissza, akkor nem.'],
+ o:[['yes',['Yes, there is a clear sign','Igen, van rá egyértelmű jel']],
+ ['no',['No, only I know when','Nem, ezt csak én tudom'],['Then you will be pressing something','Akkor mindig nyomkodni kell valamit'],['This is where the 20-second rule bites: if you have to take out a phone and open an app, the wall switch is usually faster. A smart light earns its place when it works without you.','Itt jön a 20 másodperces szabály: ha elő kell venned a telefont és meg kell nyitnod egy appot, a fali kapcsoló általában gyorsabb. Az okoslámpa akkor jó, ha nélküled is működik.'],{stop:1}],
+ ['remote',['No, but controlling it from afar is the point','Nem, de épp a távoli vezérlés a cél'],['That is a fair reason','Ez jó ok'],['When were you last away and wished you could switch this light? If you can name the day, carry on.','Mikor voltál utoljára távol úgy, hogy kapcsoltad volna ezt a lámpát? Ha meg tudod mondani, melyik nap volt, mehetünk tovább.'],{ask:1}],
+ ['dunno',DUNNO]]},
+{id:'speed',q:['The 20-second rule: is your phone faster than the switch?','A 20 másodperces szabály: gyorsabb a telefonod, mint a kapcsoló?'],
+ pic:['You walk into the dark room with your hands full. Phone out, unlock, find the app, wait, tap. Or one press on the wall. The 20 seconds is only our name for this delay, yours may be shorter.','Tele kézzel lépsz be a sötét szobába. Telefon elő, feloldás, app megkeresése, várakozás, koppintás. Vagy egy mozdulat a falon. A 20 másodperc csak a késés neve nálunk, nálad lehet kevesebb is.'],
+ test:['Put your phone in your pocket, then take it out, open any app and tap something, counting out loud. Then count the walk to the switch. If the phone is slower, you will not use it day to day.','Tedd zsebre a telefont, aztán vedd elő, nyisd meg bármelyik appodat, és nyomj meg benne valamit. Közben számolj hangosan. Utána számold meg, mennyi idő odamenni a kapcsolóhoz. Ha a telefon lassabb, a hétköznapokban nem fogod használni.'],
+ o:[['slow',['The switch is faster','A kapcsoló a gyorsabb'],['Then plan for a real button','Akkor kell mellé egy rendes gomb'],['The light should work by itself or keep a button within reach. Use the app for setting it up and for when you are away.','A lámpa működjön magától, vagy maradjon kéznél egy gomb. Az app a beállításhoz és a távolléthez való.']],
+ ['fast',['The phone is faster','A telefon a gyorsabb'],['For guests too?','A vendégeknek is?'],['And when the battery is flat, or the phone is charging in another room?','És ha lemerült, vagy épp egy másik szobában töltöd?'],{ask:1}],
+ ['voice',['I would use my voice','Hanggal kapcsolnám'],['Quick, if something is listening','Gyors, ha van, ami figyel'],['You need a smart speaker in the room, or the phone in your hand again. And would you say it aloud while someone is asleep?','Ehhez okoshangszóró kell a szobába, különben megint a telefon kell a kezedbe. És akkor is kimondanád, ha valaki alszik?']],
+ ['dunno',DUNNO]]},
+{id:'sign',when:a=>a.auto==='yes',q:['What is that sign?','Mi az a jel?'],
+ pic:['Name something the device can sense. “When I feel like it” is not a sign.','Olyasmit nevezz meg, amit az eszköz érzékelni tud. Az, hogy „amikor kedvem van”, nem jel.'],
+ test:['Pick your best guess, such as sunset. For a week, check each evening whether you really wanted light then. If it was right most days, it will do.','Válaszd ki a legjobb tippedet, például a naplementét. Egy hétig minden este nézd meg, tényleg akkor kellett-e a fény. Ha többnyire igen, jó lesz.'],
+ o:[['time',['A time of day, or sunset','Időpont vagy naplemente'],['When would that be wrong?','Mikor tévedne?'],['Films run late and weekends differ. If being wrong would only make you shrug, it is a good sign.','A film elhúzódik, a hétvége más. Ha egy tévedésnél csak vállat vonnál, akkor ez jó jel.'],{ask:1}],
+ ['motion',['Someone walking in','Belép valaki'],['Added: a motion sensor','Hozzáadva: mozgásérzékelő'],['Would you sit still in this room, reading or watching TV? Many sensors then decide the room is empty.','Szoktál ebben a szobában mozdulatlanul ülni, olvasni, tévézni? Sok érzékelő ilyenkor üresnek hiszi a szobát.']],
+ ['dunno',['I cannot name one','Nem tudok ilyet mondani']]]},
+linkQ(0),hubQ,
+{id:'bulbs',q:['How many bulbs does this light take?','Hány izzó van ebben a lámpában?'],
+ pic:['Look up, or lift the shade. They all have to be smart if they should act together.','Nézz fel, vagy emeld le a búrát. Ha együtt kell működniük, mindnek okosnak kell lennie.'],
+ test:['Look inside the fitting and count.','Nézz bele a lámpatestbe, és számold meg.'],
+ o:[['1',['One','Egy']],['3',['Two or three','Kettő vagy három']],['5',['Four or more','Négy vagy több'],['One smart switch may beat many smart bulbs','Egy okoskapcsoló jobb lehet sok okosizzónál'],['With this many bulbs, making the switch smart is often the shorter list. You lose colour changing, though.','Ennyi izzónál gyakran rövidebb a lista, ha a kapcsoló okos. Színt váltani viszont úgy nem tudsz.']],['dunno',DUNNO]]},
+{id:'habit',q:['Will anyone still use the wall switch?','Használja majd még valaki a fali kapcsolót?'],
+ pic:['Picture a guest, a child or yourself half asleep. Whose hand goes to the wall without thinking?','Képzelj el egy vendéget, egy gyereket vagy magadat félálomban. Kinek a keze nyúl a falhoz gondolkodás nélkül?'],
+ test:['Stick a note next to the switch and have everyone draw a line when they press it. After a few days you will see how often the bulb would have lost its power.','Tegyél cetlit a kapcsoló mellé, és aki megnyomja, húzzon rá egy vonalat. Pár nap múlva látod, hányszor maradt volna áram nélkül az izzó.'],
+ o:[['yes',['Yes, probably','Igen, valószínűleg'],['Then the bulb goes offline','Akkor az izzó elérhetetlen lesz'],['An ordinary switch cuts the power, so neither the app nor the automation can reach the bulb. It catches many people out, and it has several fixes.','A hagyományos kapcsoló elveszi az áramot, így sem az app, sem az automatizmus nem éri el az izzót. Ez sokakat meglep, de többféle megoldás van rá.']],
+ ['no',['No, nobody touches it','Nem, senki nem nyúl hozzá'],['Even at 2 a.m.?','Hajnali kettőkor sem?'],['And when the app is slow, or a visitor stays over? Pressing a wall switch is a very old habit.','És ha lassú az app, vagy vendég alszik nálatok? A fali kapcsoló nagyon régi megszokás.'],{ask:1}],
+ ['plug',['It is a plug-in lamp, no wall switch','Dugaszolós lámpa, nincs fali kapcsolója'],['That makes things easier','Ez megkönnyíti'],['Only the switch on its own cable can catch you out. A smart plug would also do, with any bulb.','Legfeljebb a zsinórkapcsolója szólhat közbe. Egy okoskonnektor is megteszi, bármilyen izzóval.']],
+ ['dunno',DUNNO]]},
+{id:'fix',when:a=>a.habit==='yes',q:['How would you keep a button on the wall?','Hogyan maradna gomb a falon?'],
+ pic:['Which one would still work for a guest who has never heard of your app?','Melyiket tudná használni egy vendég, aki sosem hallott az appodról?'],
+ test:['Ask the shop which of these works with your hub.','Kérdezd meg a boltban, melyik működik a huboddal.'],
+ o:[['button',['A stick-on wireless button','Felragasztható, vezeték nélküli gomb'],['No wiring, one more battery','Nincs szerelés, eggyel több elem'],['The old switch has to stay on, so cover it or people will keep pressing it. Check that the button works with your system.','A régi kapcsolónak felkapcsolva kell maradnia, ezért takard le, különben továbbra is nyomkodni fogják. Nézd meg, működik-e a gomb a rendszereddel.']],
+ ['relay',['A small relay behind the switch','Kis relé a kapcsoló mögé'],['The old switch keeps working','A régi kapcsoló működik tovább'],['The relay makes the light smart, so an ordinary bulb will do. There has to be room for it in the wall box.','A relé teszi okossá a lámpát, ezért sima izzó is elég. Hely viszont kell neki a kötődobozban.']],
+ ['switch',['A smart wall switch','Okos fali kapcsoló'],['The switch is the smart part','A kapcsoló az okos'],['An ordinary bulb will do. Check that it fits your wall box and the frame around it.','Sima izzó is elég. Nézd meg, illik-e a kötődobozodba és a kerethez.']],
+ ['none',['We will just get used to it','Majd megszokjuk'],['That rarely lasts','Ez ritkán tart sokáig'],['One forgetful evening is enough for the automation to stop. For anything to do with security, do not build on nobody ever forgetting.','Elég egy feledékeny este, és leáll az automatizmus. Biztonsági célra ne építs arra, hogy soha senki nem felejti el.']],
+ ['dunno',DUNNO]]},
+{id:'neutral',when:a=>['relay','switch'].includes(a.fix),q:['Is there a neutral wire at the switch?','Van nullvezeték a kapcsolónál?'],
+ pic:['Older homes often have only the live wires in the switch box. Colours are not proof, so do not open it to guess.','Régebbi lakásokban a kapcsolónál gyakran csak fázisvezeték van. A szín nem bizonyíték, ezért ne nyisd ki, hogy megtippeld.'],
+ test:['Ask an electrician whether there is a neutral wire in that switch box.','Kérdezz meg egy villanyszerelőt, van-e nullvezeték abban a kötődobozban.'],
+ o:[['yes',['Yes, it has been checked','Igen, már megnézték']],
+ ['no',['No','Nincs'],['Look for a no-neutral model','Nullvezeték nélküli típust keress'],['These exist, but some need a minimum load. A small LED lamp can flicker, and then a small bypass capacitor is added.','Létezik ilyen, de némelyikhez minimális terhelés kell. Egy kis LED-lámpa villoghat, ilyenkor egy kis kondenzátort is be kell kötni.']],
+ ['dunno',DUNNO]]},
+{id:'skill',when:a=>['relay','switch'].includes(a.fix),q:['Who will do the wiring?','Ki köti be?'],
+ pic:['This is mains voltage. In many places only a qualified person may do it, and a rented home needs the owner’s consent.','Ez hálózati feszültség. Sok helyen csak szakember végezheti, bérelt lakásnál pedig a tulajdonos engedélye is kell.'],
+ test:['Ask for a call-out price before you order the switch.','Kérj árat a kiszállásra, mielőtt megrendeled a kapcsolót.'],
+ o:[['me',['I am qualified to do it','Van hozzá képesítésem']],['pro',['An electrician','Villanyszerelő'],['Added: an electrician','Hozzáadva: villanyszerelő'],['The visit can cost more than the switch. Collect everything you want done and book one visit.','A kiszállás többe kerülhet, mint a kapcsoló. Gyűjtsd össze az összes munkát egyetlen alkalomra.']],['dunno',DUNNO]]},
+{id:'dimmer',when:a=>a.habit!=='plug'&&!['relay','switch'].includes(a.fix),q:['Is the wall switch a dimmer?','Fényerő-szabályzós a fali kapcsoló?'],
+ pic:['Does it turn, slide or fade the light?','Tekerni, húzni lehet, vagy fokozatosan halványítja a fényt?'],
+ test:['Try the switch: does it fade the light?','Próbáld ki a kapcsolót: halványítja a fényt?'],
+ o:[['no',['No, just on and off','Nem, csak ki-be kapcsol']],['yes',['Yes','Igen'],['Most smart bulbs do not get along with dimmers','A legtöbb okosizzó nem fér meg vele'],['They can flicker or buzz. The dimmer would have to be replaced by an ordinary switch.','Villoghat vagy zúghat. A szabályzót hagyományos kapcsolóra kellene cserélni.']],['dunno',DUNNO]]},
+{id:'enough',when:a=>!['relay','switch'].includes(a.fix),q:['Will it be bright enough?','Elég fényes lesz?'],
+ pic:['Think of the most demanding moment: cooking, homework, looking for something you dropped.','Gondolj a legnehezebb helyzetre: főzés, házi feladat, valami leesett, és keresed.'],
+ test:['Brightness is given in lumens (lm). Find the number on your current bulb and on the smart one’s box. If the smart one has clearly less, the room will be darker.','A fényerőt lumenben (lm) adják meg. Keresd meg a számot a mostani izzódon és az okosizzó dobozán. Ha az okosé jóval kisebb, sötétebb lesz a szoba.'],
+ o:[['yes',['Yes, I compared the lumens','Igen, összehasonlítottam a lument']],['no',['It would be dimmer','Gyengébb lenne'],['Then the old light stays in use','Akkor a régi marad használatban'],['If the new light is too weak, everyone keeps switching on the big one, and the smart light gathers dust.','Ha az új lámpa gyenge, mindenki a nagyot kapcsolja fel továbbra is, az okos pedig porosodik.']],['dunno',DUNNO]]},
+{id:'dumb',q:a=>({sim:['Would a plug-in timer do the same?','Megtenné egy konnektoros időzítő?'],self:['Would a lamp with its own sensor do?','Megtenné egy beépített érzékelős lámpa?'],phone:['Would a remote-controlled socket do?','Megtenné egy távirányítós konnektor?'],mood:['Would a second, softer lamp do?','Megtenné egy második, lágyabb fényű lámpa?']})[a.goal],
+ pic:['If the smart part stopped working tomorrow, what exactly would you miss?','Ha holnap elromlana az okos része, pontosan mi hiányozna?'],
+ test:a=>({sim:['Put a floor lamp on a plug-in timer with a random mode for a week.','Tegyél egy állólámpát egy hétre véletlenszerű módot is tudó időzítős konnektorra.'],self:['Try a cheap battery light with a motion sensor for a week.','Próbálj ki egy hétig egy olcsó, elemes, mozgásérzékelős lámpát.'],phone:['Count for a week how often you really wanted to switch it from elsewhere.','Egy hétig számold, hányszor kapcsoltad volna tényleg máshonnan.'],mood:['Borrow a small lamp for a week and use only that in the evening.','Kérj kölcsön egy kis lámpát, és este egy hétig csak azt használd.']})[a.goal],
+ o:[['yes',['Yes, honestly, it would','Igen, őszintén szólva megtenné']],['no',['No, I would miss something','Nem, hiányozna valami'],['What would you miss?','Mi hiányozna?'],['Say it in one sentence. If you can, that is what you are paying for, and it is a perfectly good reason.','Mondd ki egy mondatban. Ha megy, akkor ezért fizetsz, és ez teljesen rendben van.'],{ask:1}],['dunno',DUNNO]]}]},
+
+win:{name:['Window sensors','Ablakérzékelők'],steps:[
+{id:'goal',q:['What do you want to know about your windows?','Mit szeretnél tudni az ablakaidról?'],
+ pic:['Picture the message arriving on your phone. What does it say?','Képzeld el, hogy üzenet jön a telefonodra. Mi áll benne?'],
+ o:[['left',['Whether I left one open','Nyitva hagytam-e valamelyiket']],['open',['When someone opens one','Ha valaki kinyitja'],['Opening is not breaking','A nyitás nem törés'],['A plain opening sensor stays silent when the glass is broken and the frame stays shut.','A sima nyitásérzékelő nem szól, ha betörik az üveg, de a keret csukva marad.']],['glass',['Opening and broken glass too','A nyitást és az üvegtörést is']]]},
+{id:'react',q:['The sensor notices by itself. What happens next?','Az érzékelő magától észreveszi. És utána mi történik?'],
+ pic:['You are three hours away and the phone buzzes. Who do you call? Who has a key?','Háromórányira vagy, és rezeg a telefon. Kit hívsz? Kinek van kulcsa?'],
+ test:['Ask a neighbour or relative whether they would go over if you called.','Kérdezz meg egy szomszédot vagy rokont, átmenne-e, ha hívnád.'],
+ o:[['someone',['Someone can go and look','Valaki oda tud menni'],['Even at night, in the holidays?','Éjjel, nyaralás idején is?'],['If you have one name and they have a key, you have a working plan.','Ha van egy név, és van nála kulcs, akkor működő terved van.'],{ask:1}],
+ ['siren',['A siren goes off','Megszólal egy sziréna'],['Added: a siren','Hozzáadva: sziréna'],['Think about false alarms too: who silences it when you are away?','Gondolj a téves riasztásra is: ki némítja el, ha nem vagy otthon?']],
+ ['self',['I am at home and close it myself','Otthon vagyok, és becsukom']],
+ ['nobody',['Nobody could do anything','Senki nem tudna mit tenni'],['Then you are buying a notification','Akkor egy értesítést veszel'],['It may still be useful to know. But settle this first, because it matters more than which sensor you pick.','Tudni róla így is hasznos lehet. De ezt döntsd el először, mert fontosabb, mint hogy melyik érzékelőt választod.']],
+ ['dunno',DUNNO]]},
+{id:'out',when:a=>a.react!=='self',q:['The internet or the power is out while you are away. Who finds out?','Nem vagy otthon, és elmegy a net vagy az áram. Ki tudja meg, ha baj van?'],
+ pic:['The sensor runs on a battery and still notices the window. But the message travels through the hub or the router and the internet. If one of them is down, your phone stays silent.','Az érzékelő elemes, így az ablakot továbbra is észreveszi. Az üzenet viszont a hubon vagy a routeren és az interneten át jut el hozzád. Ha ezek közül egy kiesik, a telefonod néma marad.'],
+ test:['Search for the sensor or its hub together with “without internet”. If you already have one, pull the internet cable out of the router for ten minutes, open the window and see what happens.','Keress rá az érzékelőre vagy a hubjára az „internet nélkül” szóval. Ha már van ilyened, húzd ki tíz percre a netkábelt a routerből, nyisd ki az ablakot, és nézd meg, mi történik.'],
+ o:[['loud',['A siren at home still sounds','Otthon akkor is megszólal egy sziréna'],['Does it have its own battery?','Van saját akkumulátora?'],['Without one, a power cut silences it. Also check that the sensor can set it off without the internet.','Ha nincs, áramszünetben elhallgat. Azt is nézd meg, hogy az érzékelő net nélkül is meg tudja-e szólaltatni.'],{chk:['Check that the siren has its own battery and sounds without the internet.','Nézd meg, van-e a szirénának saját akkumulátora, és net nélkül is megszólal-e.']}],
+ ['phone',['Only my phone would tell me','Csak a telefonom szólna'],['Then during an outage nobody finds out','Akkor kiesésnél senki nem tudja meg'],['That may be acceptable, as long as you know it. A backup battery for the router and hub covers a short power cut, if the internet line itself still works.','Ez belefér, ha számolsz vele. Rövid áramszünetet áthidal egy szünetmentes táp a routernek és a hubnak, ha maga a netvonal él.'],{add:[['?',['Backup battery for router and hub','Szünetmentes táp a routernek és a hubnak'],['For short power cuts','Rövid áramszünetre']]],chk:['If the internet or the power is out, no message reaches you. Decide whether you can accept that.','Ha nincs net vagy áram, nem jut el hozzád az üzenet. Döntsd el, belefér-e.']}],
+ ['dunno',DUNNO]]},
+{id:'count',f:[['w',['Windows and balcony doors','Ablakok és erkélyajtók'],6],['r',['Rooms they are in','Ennyi szobában'],4]],lab:v=>[`${v.w} windows and doors, ${v.r} rooms`,`${v.w} ablak és ajtó, ${v.r} szoba`],q:['How many are we talking about?','Hányról van szó?'],
+ pic:['Walk through your home in your head, room by room. Include balcony doors and the small bathroom window.','Járd végig fejben a lakást szobáról szobára. Az erkélyajtó és a kis fürdőszobaablak is számít.']},
+{id:'detect',when:a=>a.goal==='glass',q:['How would you detect broken glass?','Mivel figyelnéd az üvegtörést?'],
+ pic:['Opening and breaking are two different events. Here is how each option adds up in your home.','A nyitás és a törés két külön esemény. Nézd meg, melyik megoldás hogyan adódik össze nálad.'],
+ test:['Ask whether the sensor detects vibration, the sound of glass, or only opening.','Kérdezd meg, hogy az érzékelő rezgést, üvegcsörömpölést vagy csak nyitást figyel-e.'],
+ o:[['combo',['One combined sensor per window','Ablakonként egy kombinált érzékelő'],['The shortest list','A legrövidebb lista'],['These sense opening and vibration. Vibration is not always breaking glass: a truck or a slammed door can set it off, so look for adjustable sensitivity.','Ez a nyitást és a rezgést figyeli. A rezgés nem mindig üvegtörés: egy teherautó vagy egy becsapott ajtó is kiválthatja, ezért állítható érzékenységűt keress.']],
+ ['sound',['One sound sensor per room, plus opening sensors','Szobánként egy hangérzékelő, plusz nyitásérzékelők'],['One can cover several windows','Egy több ablakot is lefedhet'],['It listens for breaking glass across a whole room. A closed door or a wall in between blocks it.','Egy egész szobában figyeli az üvegcsörömpölést. Csukott ajtón vagy falon át viszont nem hall.']],
+ ['two',['Two separate sensors per window','Ablakonként két külön érzékelő'],['Double the devices, double the batteries','Kétszer annyi eszköz és elem'],['Check whether a combined sensor works with your system before you go this way.','Mielőtt így döntesz, nézd meg, van-e a rendszeredhez kombinált érzékelő.']],
+ ['dunno',DUNNO]]},
+{id:'curtain',when:a=>a.detect==='sound',q:['Are there curtains or blinds over the glass?','Van függöny vagy redőny az üveg előtt?'],
+ pic:['Think of how the room looks at night or when you are away. Is everything drawn?','Gondolj arra, hogyan néz ki a szoba éjjel, vagy amikor elutaztok. Minden be van húzva?'],
+ test:['Look at the windows tonight as you go to bed. If something covers the glass, a sound sensor may not hear it break.','Nézd meg az ablakokat ma este lefekvéskor. Ha valami takarja az üveget, a hangérzékelő nem biztos, hogy meghallja a törést.'],
+ o:[['yes',['Yes, usually drawn','Igen, többnyire behúzva'],['They swallow the sound','Elnyelik a hangot'],['A sound sensor can miss the break behind them. A vibration sensor on the glass or frame suits these windows better.','A hangérzékelő mögöttük nem biztos, hogy meghallja a törést. Ide jobb egy rezgésérzékelő az üvegre vagy a keretre.']],['no',['No','Nincs']],['dunno',DUNNO]]},
+linkQ(1),hubQ,
+{id:'range',q:['Is the farthest window near the hub or router?','Közel van a legtávolabbi ablak a hubhoz vagy a routerhez?'],
+ pic:['How many walls are in between? Thick walls, reinforced concrete and metal shutters weaken the signal.','Hány fal van köztük? A vastag fal, a vasbeton és a fémredőny gyengíti a jelet.'],
+ test:['Buy just one sensor first and put it on the farthest window for a few days. If it reports every opening, the others should be fine too. If it misses some, you need a repeater.','Először csak egy érzékelőt vegyél, és tedd néhány napra a legtávolabbi ablakra. Ha minden nyitást jelez, a többi is jó lesz valószínűleg. Ha kihagy párat, jeltovábbító kell.'],
+ o:[['yes',['Yes, a room or two away','Igen, egy-két szobányira']],['no',['No, it is far or on another floor','Nem, messze van vagy másik szinten'],['Added: a repeater','Hozzáadva: jeltovábbító'],['Battery sensors do not pass the signal on. A mains-powered device in between, such as a plug, often does. On Wi-Fi you would need an extender or mesh.','Az elemes érzékelők nem adják tovább a jelet. Egy köztük lévő, hálózatról működő eszköz, például egy konnektor, gyakran igen. Wifinél jelerősítő vagy mesh kell.']],['dunno',DUNNO]]},
+{id:'tilt',q:['Do your windows tilt as well as open?','Bukóra is nyílnak az ablakaid?'],
+ pic:['The sensor has two parts: one goes on the frame, its magnet on the moving part. It reports “open” when they move apart. When you tilt your window, which edge moves away from the frame, and which barely moves?','Az érzékelő két részből áll: az egyik a tokra kerül, a mágnese a nyíló szárnyra. Akkor jelez nyitást, ha eltávolodnak egymástól. Bukóra nyitáskor az ablak melyik éle távolodik el a toktól, és melyik alig mozdul?'],
+ test:['Tape two matchboxes side by side, one on the frame and one on the moving part. Open and tilt the window and lower the blind. If they do not move apart when tilted, or something catches on them, choose another spot.','Ragassz fel egymás mellé két gyufásdobozt, egyet a tokra, egyet a nyíló szárnyra. Nyisd ki az ablakot, nyisd bukóra, és engedd le a redőnyt. Ha bukóra nyitva nem távolodnak el, vagy valami beléjük akad, keress másik helyet.'],
+ o:[['no',['No, they just open','Nem, csak nyílnak']],['yes',['Yes','Igen'],['The position matters','Számít, hová kerül'],['A basic sensor knows only “open” or “closed”. Placed low on the side, near the hinge of the tilt, it may miss a tilted window. Telling tilted from open needs a special sensor or a second one.','Egy egyszerű érzékelő csak a „nyitva” és a „csukva” állapotot ismeri. Ha oldalt alulra kerül, a bukó tengelyéhez, lehet, hogy észre sem veszi a bukóra nyitott ablakot. A kettő megkülönböztetéséhez külön típus vagy még egy érzékelő kell.']],['dunno',DUNNO]]},
+{id:'night',when:a=>a.goal!=='left',q:['Do you sleep with a window open?','Szoktatok nyitott ablaknál aludni?'],
+ pic:['It is a hot July night. Who gets up at 3 a.m., and which window do they open?','Forró júliusi éjszaka van. Ki kel fel hajnali háromkor, és melyik ablakot nyitja ki?'],
+ test:['For a week, note which windows are open when you go to bed. Those would set off the alarm, or would have to be left out of it.','Egy hétig írd fel, melyik ablak van nyitva, amikor lefekszel. Ezek riasztást indítanának, vagy ki kellene hagyni őket belőle.'],
+ o:[['yes',['Yes, sometimes','Igen, néha'],['Then you need a night mode','Akkor kell egy éjszakai mód'],['You should be able to leave single windows out of the alarm. After a few false alarms most people simply switch it off.','Legyen olyan beállítás, amellyel egy-egy ablakot ki lehet hagyni a riasztásból. Néhány téves riasztás után az ember könnyen végleg kikapcsolja.']],['no',['No, everything is shut','Nem, minden csukva van']],['dunno',DUNNO]]},
+{id:'dumb',q:a=>a.goal==='left'?['Would a round before leaving do?','Megtenné egy kör indulás előtt?']:['Would better locks or a stand-alone alarm do?','Megtenné egy jobb zár vagy egy önálló kis riasztó?'],
+ pic:a=>a.goal==='left'?['When did you last find a window open that should have been shut? What did it cost you?','Mikor találtál utoljára nyitva egy ablakot, aminek csukva kellett volna lennie? Mi baj lett belőle?']:['Do you want to stop someone getting in, or to hear about it afterwards? Sensors do the second.','Azt szeretnéd, hogy ne jussanak be, vagy azt, hogy tudj róla? Az érzékelő a másodikat adja.'],
+ test:a=>a.goal==='left'?['Put a short list by the front door for two weeks: windows, stove, lights.','Tegyél ki két hétre egy rövid listát a bejárati ajtóhoz: ablak, tűzhely, lámpa.']:['Ask for a price on window locks or security film and compare it with this list.','Kérj árat ablakzárra vagy biztonsági fóliára, és vesd össze ezzel a listával.'],
+ o:[['yes',['Yes, that would cover it','Igen, az elég lenne']],['no',['No, I want to be told','Nem, szeretném, ha szólna'],['What would you do with the message?','Mit kezdenél az üzenettel?'],['Say it in one sentence. If you can, that is what you are paying for, and it is a perfectly good reason.','Mondd ki egy mondatban. Ha megy, akkor ezért fizetsz, és ez teljesen rendben van.'],{ask:1}],['dunno',DUNNO]]}]}};
+
+for(const k in MORE){const x=T[k]=MORE[k];S.a[k]={};x.steps=x.steps.map(q=>q==='link'?linkQ(k==='trv'):q==='hub'?hubQ:q.use?{...(q.use==='link'?linkQ(1):hubQ),when:q.when}:q)}
+// True for smoke and carbon monoxide alarms, which the site never argues against
+const life=a=>!!T[S.tree].life?.(a);
+const A=()=>S.a[S.tree], val=(x,a)=>typeof x==='function'?x(a):x;
+const steps=()=>T[S.tree].steps.filter(q=>!q.when||q.when(A()));
+const has=(q,a)=>a[q.id]!==undefined;
+const nW=a=>a.count?a.count.w:1, nR=a=>a.count?a.count.r:1;
+const nSens=a=>nW(a)*(a.detect==='two'?2:1)+(a.detect==='sound'?nR(a):0);
+const wired=a=>['relay','switch'].includes(a.fix);
+const adding=a=>T[S.tree].hubAdd?T[S.tree].hubAdd(a):S.tree==='win'?nSens(a)+(a.react==='siren'?1:0):(wired(a)&&a.goal!=='mood'?1:(+a.bulbs||1)+(wired(a)?1:0))+(a.sign==='motion'?1:0)+(a.fix==='button'?1:0);
+// Effects of the chosen options in the declarative trees (trees.js)
+const effects=a=>steps().filter(q=>q.o&&has(q,a)).map(q=>q.o.find(x=>x[0]===a[q.id])?.[4]).filter(Boolean);
+const hubState=h=>{const n=h.now+h.add+h.later;return n>h.lim?'over':n>h.lim*.8?'near':'ok'};
+
+// The shopping list. Each entry: [quantity, name, reason, crossed out]
+function list(a){const L=[],add=(n,x,why,off)=>L.push([n,x,why,off]);
+ if(T[S.tree].base){L.push(T[S.tree].base(a));for(const e of effects(a))for(const x of e.add||[])add(val(x[0],a),x[1],x[2]);
+  if(S.tree==='trv'&&a.count)add(a.count.n+'×',['Set of batteries, again and again','Elemkészlet, újra és újra'],['One set per valve','Szelepenként egy'])}
+ else if(S.tree==='lamp'){
+  const n={1:'1×',3:'2–3×',5:'4+×'}[a.bulbs]||'1×';
+  if(wired(a)&&a.goal!=='mood')add('',['Smart bulb','Okosizzó'],['Not needed: the switch does the work','Nem kell: a kapcsoló elvégzi'],1);
+  else add(n,['Smart bulb','Okosizzó'],wired(a)?['For colour. The switch must be able to leave the power on','A színek miatt. A kapcsolónak bekapcsolva kell tudnia hagyni az áramot']:['What you came for','Amiért jöttél']);
+  if(a.sign==='motion')add('1×',['Motion sensor','Mozgásérzékelő'],['With a battery','Elemmel']);
+  if(a.speed==='voice')add('?',['Smart speaker','Okoshangszóró'],['If you do not have one in this room','Ha ebben a szobában még nincs']);
+  if(a.fix==='button')add('1×',['Wireless button','Vezeték nélküli gomb'],['Plus a cover for the old switch','És egy takaró a régi kapcsolóra']);
+  if(a.fix==='relay')add('1×',['Smart relay','Okosrelé'],['Behind the existing switch','A meglévő kapcsoló mögé']);
+  if(a.fix==='switch')add('1×',['Smart wall switch','Okos fali kapcsoló'],['Replaces the old one','A régi helyére']);
+  if(wired(a)&&a.neutral==='no')add('?',['Bypass capacitor','Kiegészítő kondenzátor'],['Only if a small LED flickers; often in the box','Csak ha a kis LED villog; gyakran a dobozban van']);
+  if(wired(a)&&a.skill==='pro'||a.dimmer==='yes')add('1×',['Electrician','Villanyszerelő'],a.dimmer==='yes'?['To replace the dimmer','A fényerő-szabályzó cseréjéhez']:['For the wiring','A bekötéshez']);
+  if(a.dimmer==='yes')add('1×',['Ordinary switch','Hagyományos kapcsoló'],['In place of the dimmer','A fényerő-szabályzó helyére']);
+ }else{
+  const w=nW(a)+'×';
+  add(w,a.detect==='combo'?['Combined sensor','Kombinált érzékelő']:['Opening sensor','Nyitásérzékelő'],a.count?['One per window or door','Ablakonként, ajtónként egy']:['What you came for','Amiért jöttél']);
+  if(a.detect==='two')add(w,['Glass-break sensor','Üvegtörés-érzékelő'],['A second one per window','Ablakonként a második']);
+  if(a.detect==='sound')add(nR(a)+'×',['Sound sensor','Hangérzékelő'],['One per room','Szobánként egy']);
+  if(a.react==='siren')add('1×',['Siren','Sziréna'],['Louder than a phone','Hangosabb, mint egy telefon']);
+  for(const e of effects(a))for(const x of e.add||[])add(val(x[0],a),x[1],x[2]);
+  if(a.range==='no')add('1×',a.link==='wifi'?['Wi-Fi extender or mesh','Wifi-jelerősítő vagy mesh']:['Repeater','Jeltovábbító'],['For the far windows','A távoli ablakokhoz']);
+  if(a.count)add(nSens(a)+'×',['Battery, again and again','Elem, újra és újra'],['At least one per sensor; keep spares','Érzékelőnként legalább egy; legyen tartalék']);
+ }
+ if(a.link==='hub'&&a.hub&&steps().some(q=>q.hub)){const h=a.hub.st;
+  if(h==='none')add('1×',['Hub','Hub'],['You do not have one yet','Még nincs']);
+  if(h==='over')add('1×',a.range==='no'?['Second hub, if the repeater is not enough','Második hub, ha a jeltovábbító kevés']:['Repeater or second hub','Jeltovábbító vagy második hub'],['Your hub would be full','Betelne a hubod']);
+  if(h==='near'&&a.range!=='no')add('?',['Repeater','Jeltovábbító'],['Your hub would be nearly full','Majdnem betelne a hubod']);}
+ return L}
+
+function outcome(a){const bad=[],chk=[],B=(...x)=>bad.push(x),C=(...x)=>chk.push(x),X=T[S.tree].base;
+ if(a.dumb==='yes')B('A simpler solution already does what you want.','Egy egyszerűbb megoldás is tudja, amit szeretnél.');
+ for(const e of effects(a)){if(e.bad&&(!e.badIf||e.badIf(a)))bad.push(e.bad);if(e.chk)chk.push(e.chk)}
+ if(!X){
+ if(a.auto==='no')B('Nothing can tell the light when to switch, so you would be operating it by hand.','Semmi nem tudja megmondani a lámpának, mikor kapcsoljon, ezért kézzel kezelnéd.');
+ if(a.sign==='dunno')C('You could not name the sign the light should react to. Without one it is a remote control.','Nem tudtad megnevezni a jelet, amire a lámpának reagálnia kell. Enélkül csak távirányító.');
+ if(a.speed==='slow'&&a.habit==='no')C('The switch is faster than your phone, yet you expect nobody to use it. One of the two will give.','A kapcsoló gyorsabb, mint a telefonod, mégis arra számítasz, hogy senki nem nyúl hozzá. A kettő együtt nem fog működni.');
+ if(a.speed==='slow'&&a.goal==='phone'&&a.auto!=='remote')C('You want to switch it by phone, but the wall switch is faster. At home you will probably stay with the switch.','Telefonról kapcsolnád, de a fali kapcsoló gyorsabb. Otthon valószínűleg marad a kapcsoló.');
+ if(a.fix==='none')C('One press of the wall switch stops the automation.','A fali kapcsoló egyetlen megnyomása leállítja az automatizmust.');
+ if(a.enough==='no')C('It would be dimmer than the light you use now.','Gyengébb lenne, mint a mostani lámpád.');
+ if(a.dimmer==='yes')C('The dimmer has to go first.','Előbb a fényerő-szabályzót kell lecserélni.');
+ if(a.react==='nobody')C('Nobody could act on the alert yet.','Egyelőre senki nem tudna mit kezdeni a riasztással.');
+ if(a.goal==='open')C('Opening sensors will not notice broken glass. Make sure that is fine with you.','A nyitásérzékelő nem veszi észre az üvegtörést. Gondold át, hogy ez így rendben van-e.');
+ if(a.curtain==='yes')C('A sound sensor may miss a break behind drawn curtains. Vibration sensors suit these windows better.','A hangérzékelő behúzott függöny mögül nem biztos, hogy hallja a törést. Ide jobb a rezgésérzékelő.');
+ }
+ if(a.link==='hub'&&a.hub&&a.hub.st==='over'&&steps().some(q=>q.hub))C('Your hub would go over its direct limit.','A hubod átlépné a közvetlen határát.');
+ const tests=steps().filter(q=>q.test&&(a[q.id]==='dunno'||q.hub&&a.hub&&a.hub.st==='unknown')).map(q=>val(q.test,a));
+ return{bad,chk,tests,v:bad.length?0:chk.length||tests.length?1:2}}
+
+const SIMPLE={lamp:{sim:['A floor lamp on a plug-in timer with a random mode. No hub, no app, no wiring.','Állólámpa véletlenszerű módot tudó, konnektoros időzítővel. Se hub, se app, se szerelés.'],self:['A light with a built-in motion sensor. Check its brightness before you buy.','Beépített mozgásérzékelős lámpa. Vétel előtt nézd meg a fényerejét.'],phone:['The wall switch, or a socket with its own little remote control.','A fali kapcsoló, vagy egy konnektor saját kis távirányítóval.'],mood:['A second lamp with a warmer, softer bulb.','Egy második lámpa melegebb, lágyabb fényű izzóval.']},
+win:{left:['A short checklist by the front door.','Egy rövid ellenőrzőlista a bejárati ajtónál.'],open:['Window locks, or a stand-alone stick-on alarm that makes a noise by itself.','Ablakzár, vagy felragasztható, önállóan sípoló riasztó.'],glass:['Window locks and security film. They slow a break-in down, which a sensor does not.','Ablakzár és biztonsági fólia. Ezek lassítják a betörést, az érzékelő nem.']}};
+const BOX={lamp:[['Same fitting and size as your current bulb','Ugyanolyan foglalat és méret, mint a mostani izzónál'],['Allowed in a closed lampshade, if yours is closed','Zárt búrában is használható, ha a tiéd zárt'],['What it does after a power cut: stay off, or come on at full brightness?','Mit csinál áramszünet után: kikapcsolva marad, vagy teljes fényerővel bekapcsol?'],['Whether it works without internet','Működik-e internet nélkül']],
+win:[['Largest gap allowed between sensor and magnet','Legnagyobb megengedett távolság az érzékelő és a mágnes között'],['Battery type and expected life','Elem típusa és várható élettartama'],['Whether alerts arrive without a subscription','Jön-e riasztás előfizetés nélkül'],['What still works when the power or internet is out','Mi működik áram vagy internet nélkül']]};
+const simple=a=>T[S.tree].simple?T[S.tree].simple(a):SIMPLE[S.tree][a.goal];
+const box=a=>T[S.tree].box?val(T[S.tree].box,a):S.tree==='lamp'?(wired(a)?[['Fits your wall box and frame','Illik a kötődobozodba és a kerethez'],['Works with or without a neutral wire, as your home needs','Nullvezetékkel vagy anélkül működik, ahogy nálad kell'],['Smallest and largest load it can switch','A legkisebb és legnagyobb terhelés, amit kapcsolni tud'],BOX.lamp[3]]:BOX.lamp):[...BOX.win,...(a.tilt==='yes'?[['Whether it can tell tilted from open','Megkülönbözteti-e a bukóra és a teljesen nyitott ablakot']]:[]),...(a.night==='yes'?[['Whether you can leave single windows out of the alarm','Ki lehet-e hagyni egy-egy ablakot a riasztásból']]:[])];
+const PAY={lamp:['It will probably not pay for itself. A 9 W LED used three hours a day needs about 10 kWh a year, so there is little left to save, and a smart bulb also draws a little while it waits.','Valószínűleg nem fog megtérülni. Egy napi három órát égő, 9 wattos LED évente nagyjából 10 kWh-t fogyaszt, ezen alig van mit megspórolni, és az okosizzó készenlétben is fogyaszt egy keveset.'],
+win:['It will not pay for itself. What you get is peace of mind, or a reminder. The heating saved by closing a forgotten window depends on how often you forget.','Nem fog megtérülni. Nyugalmat vagy emlékeztetőt kapsz. Hogy egy nyitva felejtett ablak becsukása mennyi fűtést spórol, azon múlik, milyen gyakran felejted el.']};
+const VER=[[['Probably not this one','Ezt inkább ne'],['By your own answers, something simpler fits better.','A saját válaszaid szerint egy egyszerűbb megoldás jobban illik hozzád.']],[['Check these first','Előbb ezeket nézd meg'],['It can work, but not yet. Settle these points before you pay.','Működhet, de még nem most. Ezeket tisztázd, mielőtt fizetsz.']],[['Good to go','Mehet'],['Your answers hold together. You know what comes with it.','A válaszaid összeállnak. Tudod, mi jár vele.']]];
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const btn=(cls,act,txt,x='')=>`<button class="${cls}" data-act="${act}" ${x}>${t(txt)}</button>`;
+
+function tape(){const a=A(),L=list(a),n=L.filter(x=>!x[3]).length;
+ $('tape').innerHTML=`<h3>${t(['Your shopping list','A bevásárlólistád'])}</h3><ul>${L.map(x=>`<li class="${x[3]?'off':''}"><b>${x[0]}</b><span><strong>${t(x[1])}</strong><small>${t(x[2])}</small></span></li>`).join('')}</ul><p class="sum" aria-live="polite">${n>1?t([`You came for 1 thing. The list has ${n}.`,`1 dologért jöttél. A listán ${n} van.`]):t(['Just the one so far.','Eddig csak ez az egy.'])}</p>`}
+
+// Anonymous counts, see stats.js. Changing one answer from the result page (S.edit) is not counted
+const at=()=>steps().findIndex(q=>q.id===S.step)+1;
+function count(){if(!S.tree||S.edit||S.step==='resume')return;
+ if(S.step==='end')window.stats?.end(S.tree,S.lang);
+ else window.stats?.view(S.tree,S.step,at(),S.lang,steps().some(q=>has(q,A())))}
+const counted=()=>{if(!S.edit)window.stats?.done(S.tree,S.step,at(),S.lang)};
+
+function draw(focus){
+ document.documentElement.lang=S.lang;
+ for(const e of document.querySelectorAll('[data-hu]')){e.dataset.en??=e.textContent;e.textContent=S.lang==='hu'?e.dataset.hu:e.dataset.en}
+ for(const l of['en','hu'])$(l).setAttribute('aria-pressed',S.lang===l);
+ $('eight').innerHTML=EIGHT.map(x=>`<div><h3>${t(x[0])}</h3><p>${t(x[1])}</p></div>`).join('');
+ $('start').hidden=!!S.tree;$('app').hidden=!S.tree;
+ if(S.tree){tape();S.step==='end'?end():S.step==='resume'?resume():ask()}
+ save();count();
+ if(focus){scrollTo(0,0);const h=document.querySelector(S.tree?'#q h2':'#start h1');h.tabIndex=-1;h.focus({preventScroll:true})}}
+
+const jump=()=>{const n=list(A()).filter(x=>!x[3]).length;return`<a class="jump" href="#tape">${t([`Your shopping list so far: ${n}`,`A bevásárlólistád eddig: ${n} tétel`])}</a>`};
+// Every answer gets a short reply and a Next button; nothing moves on by itself
+const reply=(q,o,a)=>o[2]?[o[2],t(o[3])]:o[0]==='dunno'?[['That is fine, we can go on','Semmi baj, így is tudunk továbbmenni'],t(life(a)?['You do not have to know this now. We will put this on your result page so that you do not forget it:','Ezt most nem kell tudnod. Az eredménynél ott lesz ez a teendő, hogy ne felejtsd el:']:['You do not have to know this now. We will put this small test on your result page, so you can find out before you buy:','Ezt most nem kell tudnod. Az eredménynél ott lesz ez a kis próba, hogy vásárlás előtt kiderítsd:'])+`</p><p style="margin-top:8px"><b>${t(val(q.test,a))}</b>`]:q.id==='goal'?[['Good, we will start from there','Jó, ebből indulunk ki'],t(['The next questions build on this.','A következő kérdések erre épülnek.'])]:[['Good, that is settled','Rendben, ez megvan'],t(['There is nothing more to do about this one.','Ezzel most nincs több teendőd.'])];
+const ALSO=['Settle these as well','Ezeket is rendezd el'],CORE=['What you should have in any case','Ami mindenképp legyen meg'];
+const verdict=(a,r)=>life(a)?[['Yes, get one','Igen, ez legyen meg'],r.chk.length||r.tests.length?['Do not put it off because of the open points. Get a tested alarm with its own siren, then settle these.','A nyitott pontok miatt ne halogasd. Szerezz be egy bevizsgált, saját szirénával működő érzékelőt, aztán rendezd el ezeket.']:['You know what to get, where it goes and what to do when it sounds.','Tudod, mit vegyél, hová kerül, és mi a teendő, ha megszólal.']]:VER[r.v];
+const HUBNOTE={hubnone:[['No problem, you may need one','Semmi baj, akkor ez is kellhet'],['We have put a hub on your list. Before you buy one, go through the topic “Do I need a hub?” as well.','A hubot felírtuk a listádra. Mielőtt megveszed, nézd végig a „Kell nekem hub?” témát is.']],hubwhat:[['That is fine, we can go on','Semmi baj, így is tudunk továbbmenni'],['This number is often hard to find. Your result page will remind you to ask the maker before you buy.','Ezt a számot gyakran nehéz megtalálni. Az eredménynél emlékeztetünk, hogy vásárlás előtt kérdezd meg a gyártót.']]};
+// Shown when a topic already has answers: carry on, or begin again
+function resume(){const a=A(),Q=steps(),n=Q.filter(q=>has(q,a)).length,done=a.stop||n===Q.length;
+ $('q').innerHTML=`<div class="top">${btn('link','back',['Back','Vissza'])}<span>${t(T[S.tree].name)}</span><span></span></div><h2>${t(done?['You have already been through this one','Ezen már végigmentél']:['You stopped partway last time','Legutóbb félbehagytad'])}</h2><p class="lead">${t(done?['You can look at your result again, or start with a clean list.','Megnézheted újra az eredményt, vagy kezdheted üres listával.']:[`You have answered ${n} question${n>1?'s':''} so far. Carry on from there, or start with a clean list?`,`Eddig ${n} kérdésre válaszoltál. Folytatod onnan, vagy kezded üres listával?`])}</p><div class="row">${btn('go','resume',done?['See my result','Megnézem az eredményt']:['Carry on','Folytatom'])}${btn('alt','restart',['Start from the beginning','Kezdem az elejéről'])}</div>`}
+function ask(){const a=A(),Q=steps();let i=Q.findIndex(q=>q.id===S.step);if(i<0){i=0;S.step=Q[0].id}
+ const q=Q[i],cur=a[q.id],o=q.o&&q.o.find(x=>x[0]===cur),hubOpen=a.hub?.st==='none'?'hubnone':a.hub?.st==='unknown'?'hubwhat':'';
+ let body='';
+ if(q.o)body=`<div class="opts">${q.o.map(x=>`<button data-opt="${x[0]}" aria-pressed="${cur===x[0]}">${t(x[1])}${(h=>h?`<small>${t(h)}</small>`:'')(HINTS[S.tree+'.'+q.id+'.'+x[0]]||HINTS['*.'+q.id+'.'+x[0]])}</button>`).join('')}</div>`+(o?`<div class="note" id="note" tabindex="-1"><h3>${t(reply(q,o,a)[0])}</h3><p>${reply(q,o,a)[1]}</p><div class="row">${o[4]?.ask?btn('go','next',['Yes, that holds','Igen, ez áll'])+(q.o.some(x=>x[0]==='dunno')?btn('alt','doubt',['Hmm, not so sure','Hm, nem is biztos']):''):btn('go','next',['Next','Tovább'])}${o[4]?.stop?btn('alt','stop',['Show me something simpler','Mutass egyszerűbbet']):''}</div></div>`:'');
+ if(q.f){const c=a[q.id]||{};body=`<div class="nums">${q.f.map(x=>`<label for="c-${x[0]}">${t(x[1])}<input id="c-${x[0]}" type="number" inputmode="numeric" min="1" max="99" value="${c[x[0]]||val(x[2],a)}"></label>`).join('')}</div><div class="row">${btn('go','count',['Next','Tovább'])}</div>`}
+ if(q.hub){const h=a.hub||(x=>x?{now:x.now,later:x.later,lim:x.lim}:{})(Object.values(S.a).map(x=>x.hub).find(x=>x&&x.lim));const f=(id,l,v)=>`<label for="${id}">${t(l)}<input id="${id}" type="number" inputmode="numeric" min="0" max="999" value="${v}"></label>`;
+  body=`<div class="nums">${f('hNow',['On the hub now','Most a hubon'],h.now??0)}${f('hAdd',['Adding with this purchase','Ezzel a vásárlással jön'],h.add??adding(a))}${f('hLater',['Planned for later','Későbbre tervezett'],h.later??0)}${f('hLim',['Direct limit of your hub','A hubod közvetlen határa'],h.lim||'')}</div><div id="hubOut" aria-live="polite"></div><div class="row">${btn('go','hub',['Next','Tovább'],HUBNOTE[hubOpen]?'hidden':'')}${btn('alt','hubnone',['I have no hub yet','Még nincs hubom'],`aria-pressed="${hubOpen==='hubnone'}"`)}${btn('alt','hubwhat',['I cannot find the limit','Nem találom a határt'],`aria-pressed="${hubOpen==='hubwhat'}"`)}</div>`+(HUBNOTE[hubOpen]?`<div class="note" id="note" tabindex="-1"><h3>${t(HUBNOTE[hubOpen][0])}</h3><p>${t(HUBNOTE[hubOpen][1])}</p><div class="row">${btn('go','next',['Next','Tovább'])}</div></div>`:'')}
+ const det=q.hub?`<details><summary>${t(['How do I work this out?','Hogyan számoljam ki?'])}</summary><p>${t(['Look for two numbers in the description: how many devices connect directly, and how many in total. The direct one is often between 15 and 32. Leave out Wi-Fi devices, they use your router. Mains-powered devices often pass the signal on and make room for more; battery ones never do.','Két számot keress a leírásban: hány eszköz csatlakozhat közvetlenül, és hány összesen. A közvetlen gyakran 15 és 32 között van. A wifis eszközöket hagyd ki, azok a routert terhelik. A hálózatról működők gyakran továbbadják a jelet, így több fér el; az elemesek soha.'])}</p></details>`:q.test?`<details><summary>${t(['Want to try it first?','Inkább előbb kipróbálnád?'])}</summary><p>${t(val(q.test,a))}</p></details>`:'';
+ $('q').innerHTML=`<div class="top">${btn('link','back',['Back','Vissza'])}<span>${t(T[S.tree].name)}</span>${btn('link','restart',['Start over','Elölről'])}</div><div class="bar"><i style="width:${Math.round((i+.4)/Q.length*100)}%"></i></div><h2>${t(val(q.q,a))}</h2><div class="hint"><b>${t(['Picture this','Képzeld el'])}</b>${t(val(q.pic,a))}${det}</div>${body}${jump()}`;
+ if(q.hub)gauge()}
+
+const num=(id,min)=>{const v=Math.floor(+$(id).value);return Number.isFinite(v)?Math.min(999,Math.max(min,v)):min};
+const readHub=()=>({now:num('hNow',0),add:num('hAdd',0),later:num('hLater',0),lim:num('hLim',0),auto:adding(A())});
+function gauge(){const h=readHub(),n=h.now+h.add+h.later,o=$('hubOut');if(!h.lim){o.innerHTML=`<p style="margin-top:16px">${t([`That makes ${n} on the hub. Fill in the limit to see if they fit.`,`Ez összesen ${n} a hubon. Írd be a határt, és kiderül, elférnek-e.`])}</p>`;return}
+ const m=Math.max(n,h.lim),w=x=>x/m*100;
+ o.innerHTML=`<div class="gauge"><i style="width:${w(h.now)}%"></i><i style="width:${w(h.add)}%"></i><i style="width:${w(h.later)}%"></i></div><p><b>${t([`${n} of ${h.lim}.`,`${n} / ${h.lim}.`])}</b> ${t({ok:['Plenty of room.','Bőven elfér.'],near:['It fits, but the hub is nearly full.','Elfér, de majdnem tele lesz.'],over:['Over the limit: you would need a repeater or a second hub.','Túllépi a határt: jeltovábbító vagy második hub kellene.']}[hubState(h)])}</p>`}
+
+function label(q,a){const v=a[q.id];if(q.f)return t(q.lab(v));
+ if(q.hub)return v.st==='none'?t(['No hub yet','Még nincs hub']):v.st==='unknown'?t(['Limit not known','Ismeretlen határ']):`${v.now+v.add+v.later} / ${v.lim}`;
+ return t(q.o.find(x=>x[0]===v)[1])}
+function end(){const a=A(),r=outcome(a),V=verdict(a,r),d=new Date();if(a.since){d.setTime(a.since)}d.setDate(d.getDate()+14);
+ const day=d.toLocaleDateString(S.lang==='hu'?'hu-HU':'en-GB',{day:'numeric',month:'long'});
+ const ul=x=>`<ul>${x.map(p=>`<li>${t(p)}</li>`).join('')}</ul>`;
+ const D={yes:['Enjoy it. You are choosing comfort with your eyes open.','Használd örömmel. Tudatosan választod a kényelmet.'],no:['Then you have just saved yourself a parcel.','Akkor most megspóroltál magadnak egy csomagot.'],wait:[`Come back on ${day}. If you have not thought about it by then, you have your answer.`,`Nézz vissza ekkor: ${day}. Ha addig eszedbe sem jutott, megvan a válasz.`]};
+ $('q').innerHTML=`<div class="top">${btn('link','back',['Back','Vissza'])}<span>${t(T[S.tree].name)}</span>${btn('link','restart',['Start over','Elölről'])}</div><h2 class="verdict">${t(V[0])}</h2><p class="lead">${t(V[1])}</p>${jump()}
+ ${r.bad.concat(r.chk).length?`<div class="sec">${ul(r.bad.concat(r.chk))}</div>`:''}
+ ${r.tests.length?`<div class="sec"><h3>${t(life(a)?ALSO:['Try this before you buy','Próbáld ki vásárlás előtt'])}</h3>${ul(r.tests)}</div>`:''}
+ <div class="sec simple"><h3>${t(life(a)?CORE:['The simpler way','Az egyszerűbb út'])}</h3><p>${t(simple(a))}</p></div>
+ <div class="sec"><h3>${t(['Will it save money?','Spórolsz vele?'])}</h3><p>${t(val(T[S.tree].pay||PAY[S.tree],a))}</p></div>
+ ${r.v?`<div class="sec"><h3>${t(T[S.tree].boxT||['Check before you buy','Ezt nézd meg vásárlás előtt'])}</h3>${ul(box(a))}</div>`:''}
+ ${life(a)?'':`<div class="sec"><h3>${t(val(T[S.tree].askEnd,a)||['It is comfort, not savings. Still want it?','Ez kényelem, nem spórolás. Így is kell?'])}</h3><div class="row">${[['yes',['Yes, worth it to me','Igen, nekem megéri']],['no',['No, I will skip it','Nem, kihagyom']],['wait',['Sleep on it for two weeks','Alszom rá két hetet']]].map(x=>btn('alt','d-'+x[0],x[1],`aria-pressed="${a.dec===x[0]}"`)).join('')}</div><p id="say" role="status">${a.dec?t(D[a.dec]):''}</p></div>`}
+ <div class="sec"><h3>${t(['Your answers','A válaszaid'])}</h3><ul class="ans">${steps().filter(q=>has(q,a)).map(q=>`<li><span><small>${t(val(q.q,a))}</small>${label(q,a)}</span><button class="link" data-edit="${q.id}" aria-label="${t(['Change','Módosítás'])}: ${t(val(q.q,a))}">${t(['Change','Módosítás'])}</button></li>`).join('')}</ul></div>
+ <div class="row">${btn('go','copy',['Copy my list','Lista másolása'])}${btn('alt','other',['Choose another topic','Másik téma'])}${T[S.tree].link?`<button class="alt" data-tree="${T[S.tree].link[0]}">${t(T[S.tree].link[1])}</button>`:''}</div>`}
+
+function plain(){const a=A(),r=outcome(a);return[`${t(T[S.tree].name)}: ${t(verdict(a,r)[0])}`,'',t(['Shopping list','Bevásárlólista']),...list(a).filter(x=>!x[3]).map(x=>`- ${x[0]} ${t(x[1])} (${t(x[2])})`),...(r.bad.length+r.chk.length+r.tests.length?['',t(life(a)?ALSO:['Before buying','Vásárlás előtt']),...r.bad.concat(r.chk,r.tests).map(p=>'- '+t(p))]:[]),'',`${t(life(a)?CORE:['The simpler way','Az egyszerűbb út'])}: ${t(simple(a))}`].join('\n')}
+
+// Next goes one question on, the mirror of Back. After a change from the result page it returns there,
+// unless the change opened a new question
+function next(){counted();const Q=steps(),a=A(),i=Q.findIndex(q=>q.id===S.step);
+ delete a.stop;const n=(!S.edit&&Q[i+1])||Q.find(q=>!has(q,a));S.step=n?n.id:'end';draw(1)}
+function set(k,v){const a=A();if(JSON.stringify(a[k])!==JSON.stringify(v))delete a.dec;delete a.stop;
+ // The other answers in the sensor topic are about the sensor chosen first
+ if(k==='goal'&&T[S.tree].life&&a.goal&&a.goal!==v)for(const x in a)delete a[x];
+ a[k]=v;
+ if(k!=='hub'&&a.hub&&a.hub.auto!==undefined){const h=a.hub,n=adding(a);h.add=Math.max(0,h.add+n-h.auto);h.auto=n;if(h.lim)h.st=hubState(h)}}
+
+const show=()=>{draw();const n=$('note');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='en'||b.id==='hu'){S.lang=b.id;draw();return}
+ if(b.id==='home'){S.tree=null;draw(1);return}
+ if(d.tree){S.edit=0;S.tree=d.tree;const a=A();S.step=steps().some(q=>has(q,a))?'resume':steps()[0].id;draw(1);return}
+ if(d.edit){S.step=d.edit;S.edit=1;delete A().stop;draw(1);return}
+ if(d.opt){set(S.step,d.opt);show();return}
+ const a=S.tree&&A();
+ switch(d.act){
+ case'next':next();break;
+ case'resume':{const n=steps().find(q=>!has(q,a));S.step=n&&!a.stop?n.id:'end';draw(1);break}
+ case'doubt':set(S.step,'dunno');show();break;
+ case'stop':counted();a.stop=1;S.step='end';draw(1);break;
+ case'count':{const q=steps().find(x=>x.id===S.step);set(q.id,Object.fromEntries(q.f.map(x=>[x[0],Math.min(99,num('c-'+x[0],1))])));next()};break;
+ case'hub':{const h=readHub();h.st=h.lim?hubState(h):'unknown';set('hub',h);next();break}
+ case'hubnone':set('hub',{st:'none'});show();break;
+ case'hubwhat':set('hub',{...readHub(),st:'unknown',lim:0});show();break;
+ case'restart':window.stats?.restart();S.edit=0;S.a[S.tree]={};S.step=T[S.tree].steps[0].id;draw(1);break;
+ case'back':{S.edit=0;if(S.step==='resume'){S.tree=null;draw(1);break}
+  const Q=steps().filter(q=>has(q,a)||q.id===S.step),i=S.step==='end'?Q.length:Q.findIndex(q=>q.id===S.step);delete a.stop;
+  if(i<=0)S.tree=null;else S.step=Q[i-1].id;draw(1);break}
+ case'other':S.tree=null;draw(1);break;
+ case'copy':try{await navigator.clipboard.writeText(plain());b.textContent=t(['Copied','Kimásolva'])}catch(x){const p=document.createElement('textarea');p.id='copybox';p.readOnly=true;p.value=plain();p.rows=9;p.style.cssText='width:100%;margin-top:14px;font:inherit;background:none;color:inherit;padding:12px';p.setAttribute('aria-label',t(['Your list as text','A listád szövegként']));$('copybox')?.remove();b.parentNode.after(p);p.focus();p.select()}break;
+ default:if(d.act?.startsWith('d-')){a.dec=d.act.slice(2);if(a.dec==='wait')a.since=Date.now();const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-act="${d.act}"]`).focus({preventScroll:true})}}});
+document.addEventListener('input',e=>{if(/^h(Now|Add|Later|Lim)$/.test(e.target.id)){if($('note')){$('note').remove();for(const b of document.querySelectorAll('#q .row [data-act]')){b.hidden=false;b.removeAttribute('aria-pressed')}}gauge()}});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+// Saved answers may come from an older version: forget those whose question or option is gone
+const clean=()=>{for(const k in T)for(const id in S.a[k]){const v=S.a[k][id],q=T[k].steps.find(x=>x.id===id);
+ if(['stop','dec','since'].includes(id))continue;
+ if(!q||(q.o?!q.o.some(x=>x[0]===v):!v||typeof v!=='object'||q.f&&q.f.some(x=>!(v[x[0]]>0)))){delete S.a[k][id];delete S.a[k].stop;delete S.a[k].dec}}
+ for(const k in S.a)if(!T[k])delete S.a[k];
+ if(S.tree&&!['end','resume'].includes(S.step)&&!steps().some(q=>q.id===S.step))S.step='resume';
+ if(S.tree&&S.step==='end'&&!A().stop&&steps().some(q=>!has(q,A())))S.step='resume'};
+const boot=d=>{try{const s=d&&d.a?d:JSON.parse(localStorage.getItem(KEY));if(s&&s.a&&s.a.lamp&&s.a.win&&(!s.tree||T[s.tree]))S={...S,...s,a:{...S.a,...s.a}};clean()}catch(e){}draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
